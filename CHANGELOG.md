@@ -34,6 +34,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   latest FROST taproot crate still uses k256 0.13. A timing attack needs close
   measurement of the agent device's signing operations. Accepted as a dated
   exception in `.cargo/audit.toml`, to be removed with the k256 0.14 migration.
+- **Known, not reachable in shipped builds: RUSTSEC-2026-0620
+  (curve25519-dalek 4.1.3).** The AVX-512 backend can return a wrong scalar
+  multiplication result on an attacker-chosen point. It affects the ed25519
+  and ristretto255 FROST ciphersuites only when Sigil is compiled with a
+  nightly compiler and run on a CPU with AVX-512 IFMA; CI and release builds
+  use stable. No fix is reachable yet: the latest FROST crates pin
+  curve25519-dalek 4.1.3. Listed in `.cargo/audit.toml` until they move to
+  5.1.
 
 ### Fixed
 
