@@ -388,7 +388,9 @@ jobs:
       #
       # Exceptions are declared in .cargo/audit.toml, each with the reason and
       # the optional feature that pulls it in. An advisory reachable from a
-      # default build is never ignored: it is fixed, or this fails.
+      # default build is never ignored: it is fixed, or this fails. The two
+      # dated exceptions (RUSTSEC-2026-0387 and RUSTSEC-2026-0620, no upstream
+      # fix for either) say why and name the condition for removing them.
       - name: Run security audit
         run: cargo audit
 

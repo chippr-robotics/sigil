@@ -172,8 +172,7 @@ impl DerivationPath {
     /// Get path as a string (e.g., "m/44'/60'/0'/0")
     pub fn to_string_path(&self) -> String {
         let mut path = String::from("m");
-        for i in 0..self.depth as usize {
-            let component = self.components[i];
+        for &component in self.components.iter().take(self.depth as usize) {
             if component & Self::HARDENED != 0 {
                 path.push_str(&format!("/{}'", component & !Self::HARDENED));
             } else {

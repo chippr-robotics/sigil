@@ -7,7 +7,10 @@
 #
 # Every advisory ignored below is listed deliberately, with the reason and the
 # optional feature that pulls it in. An advisory reachable from a default build
-# is never ignored; it is fixed or it fails the build.
+# is never ignored; it is fixed or it fails the build. The exceptions are the
+# two dated entries at the end of the list, RUSTSEC-2026-0620 and
+# RUSTSEC-2026-0387: no fix is reachable upstream for either, each is on the
+# owner's decision, and each carries its removal condition.
 
 [advisories]
 ignore = [
@@ -28,6 +31,54 @@ ignore = [
     "RUSTSEC-2026-0099",
     "RUSTSEC-2026-0104",
     "RUSTSEC-2026-0098",
+
+    # rustls 0.21.12 — `Debug` exposes session secrets; unauthenticated
+    # ServerHello downgrade. rustls-webpki 0.101.7 — accepts distrusted
+    # intermediates. Same chain as the four above (sp1-sdk -> aws-sdk-kms ->
+    # hyper 0.14 / rustls 0.21), reachable only via the non-default
+    # `zkvm-sp1` feature; `cargo tree -i rustls@0.21.12 --workspace` on a
+    # default build finds nothing. The default-build TLS stack (rustls 0.23,
+    # rustls-webpki 0.103) is patched in Cargo.lock, not ignored.
+    "RUSTSEC-2026-0346",
+    "RUSTSEC-2026-0349",
+    "RUSTSEC-2026-0382",
+
+    # curve25519-dalek 4.1.3 — the AVX-512 backend can return a wrong result
+    # for scalar multiplication on an attacker-chosen Edwards or Ristretto
+    # point. Pulled in by frost-ed25519 and frost-ristretto255 (sigil-frost).
+    #
+    # Not reachable in any build this repository produces. In 4.1.3 the
+    # AVX-512 backend is selected only when the crate is compiled with a
+    # nightly compiler AND the CPU has avx512ifma and avx512vl. CI and
+    # release.yml build with stable only; the serial and AVX2 backends that
+    # stable selects are unaffected. Someone building Sigil themselves with
+    # nightly on an AVX-512 machine would be exposed.
+    #
+    # No fix is reachable: the fix is curve25519-dalek >=5.1.0, and
+    # frost-ed25519 and frost-ristretto255 3.0.0, the latest releases, pin
+    # curve25519-dalek =4.1.3.
+    #
+    # Added 2026-11-29 for the owner's review (tracker-sigil B-021). Remove it
+    # when the FROST ed25519 and ristretto255 crates release on
+    # curve25519-dalek >=5.1.0. Re-check on every release.
+    "RUSTSEC-2026-0620",
+    # crypto-bigint 0.5.5 — timing variability in operations meant to be
+    # constant-time (subtraction, zero counting, division, Montgomery mul).
+    #
+    # THIS ONE IS ON THE SIGNING PATH and is an exception to the rule above
+    # that default-build advisories are never ignored. k256 0.13's
+    # `Scalar` is a `crypto_bigint::U256` (`sub_mod` among others), so every
+    # secp256k1 operation — ECDSA presignatures and FROST taproot — uses it.
+    #
+    # No fix is reachable: there is no patched 0.5.x, the fix is crypto-bigint
+    # >=0.7.6 (k256 0.14), and frost-secp256k1-tr 3.0.0, the latest release,
+    # still depends on k256 0.13. Keeping the gate red would block every PR
+    # without reducing the exposure.
+    #
+    # Added 2026-11-29 on the owner's decision (tracker-sigil B-003). Remove it
+    # with the k256 0.14 migration (tracker-sigil B-004) as soon as
+    # frost-secp256k1-tr releases on k256 0.14. Re-check on every release.
+    "RUSTSEC-2026-0387",
 ]
 
 # Advisories with no patched release yet are informational; unmaintained and
