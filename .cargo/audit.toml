@@ -28,6 +28,17 @@ ignore = [
     "RUSTSEC-2026-0099",
     "RUSTSEC-2026-0104",
     "RUSTSEC-2026-0098",
+
+    # rustls 0.21.12 — `Debug` exposes session secrets; unauthenticated
+    # ServerHello downgrade. rustls-webpki 0.101.7 — accepts distrusted
+    # intermediates. Same chain as the four above (sp1-sdk -> aws-sdk-kms ->
+    # hyper 0.14 / rustls 0.21), reachable only via the non-default
+    # `zkvm-sp1` feature; `cargo tree -i rustls@0.21.12 --workspace` on a
+    # default build finds nothing. The default-build TLS stack (rustls 0.23,
+    # rustls-webpki 0.103) is patched in Cargo.lock, not ignored.
+    "RUSTSEC-2026-0346",
+    "RUSTSEC-2026-0349",
+    "RUSTSEC-2026-0382",
 ]
 
 # Advisories with no patched release yet are informational; unmaintained and
