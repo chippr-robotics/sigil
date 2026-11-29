@@ -18,6 +18,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   optional on the wire, so older daemons still parse. See
   `specs/004-disk-public-key/`.
 
+### Security
+
+- **Fourteen dependency advisories cleared** that were published after 0.6.0:
+  rustls 0.23.46, rustls-webpki 0.103.17, webpki-roots 1.0.12, quinn-proto
+  0.11.19, quinn-udp 0.5.16, url 2.5.9, ctutils 0.4.8, tokio 1.54.1 and rustix
+  1.1.6 in `Cargo.lock`. Three more (rustls 0.21 and rustls-webpki 0.101) exist
+  only in the non-default `zkvm-sp1` build and are listed in
+  `.cargo/audit.toml`.
+- **Known, accepted: RUSTSEC-2026-0387 (crypto-bigint 0.5.5), on the signing
+  path.** k256 0.13's scalar arithmetic may not be constant-time on some
+  compilers and CPUs. No fix is reachable yet: it needs k256 0.14, and the
+  latest FROST taproot crate still uses k256 0.13. A timing attack needs close
+  measurement of the agent device's signing operations. Accepted as a dated
+  exception in `.cargo/audit.toml`, to be removed with the k256 0.14 migration.
+- **Known, not reachable in shipped builds: RUSTSEC-2026-0620
+  (curve25519-dalek 4.1.3).** The AVX-512 backend can return a wrong scalar
+  multiplication result on an attacker-chosen point. It affects the ed25519
+  and ristretto255 FROST ciphersuites only when Sigil is compiled with a
+  nightly compiler and run on a CPU with AVX-512 IFMA; CI and release builds
+  use stable. No fix is reachable yet: the latest FROST crates pin
+  curve25519-dalek 4.1.3. Listed in `.cargo/audit.toml` until they move to
+  5.1.
+
+### Fixed
+
+- `cargo clippy` clean on Rust 1.100 (`sigil-core` derivation-path display).
+
 ## [0.6.0] - 2026-09-20
 
 ### Fixed
