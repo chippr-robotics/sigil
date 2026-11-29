@@ -2,6 +2,18 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Backlog
+
+Sigil's backlog is `backlog.yaml` on the `tracker-sigil` branch of the private repository
+`chippr-robotics/chippr-tf-modules`, driven by the shared CLI there
+(`ways-of-working/tools/backlog/backlog.py --project sigil`). Claim an item before starting it and
+mark it done with the PR number. The CLI needs a git remote named `tracker` pointing at that
+repository and prints the command when it is missing. Agents without access to that repository
+work from issues as before.
+
+The spec inventory in `specs/README.md` (issue #59) moves into tracker items under tracker item
+B-001; until that is done, `specs/README.md` stays the source for spec status.
+
 ## Build Commands
 
 ```bash
