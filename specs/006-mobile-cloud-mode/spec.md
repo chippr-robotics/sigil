@@ -9,8 +9,8 @@
 **Tracking Issue**: none yet. Owner, 2026-11-29: Sigil "was originally intended to have a floppy as
 a mcp, we will need to expand it to do cloud mcp and mobile + cloud".
 
-**Constitution**: Needs the amendment proposed in spec 005 (§ Constitutional impact). Variant B below
-also needs an amendment to Principle IV. See Q-1 and Q-2.
+**Constitution**: Needs the amendment proposed in spec 005 (§ Constitutional impact), which the owner
+decided on 2026-11-29 to make. Variant B below also needs an amendment to Principle IV. See Q-2.
 
 **Depends on**: [`005-cloud-mcp-mode`](../005-cloud-mcp-mode/), for the Warden (the cold-side
 service), its sealed presignature batch, its policy engine and its revocation records.
@@ -252,7 +252,8 @@ New risks this mode introduces and does not fully remove:
 ## Open questions for the owner
 
 - **Q-1**: Same as spec 005 Q-1: amend the constitution, or build these modes outside Sigil's
-  repository? [NEEDS CLARIFICATION]
+  repository? **Decided (owner, 2026-11-29): amend**, as recorded in spec 005. Sigil ranks below
+  fukuii and FairWins.
 - **Q-2**: Variant A first, Variant B later, or Variant B from the start? Proposal: A first. It keeps
   Principle IV and puts the phone's secure hardware to work on what it supports. [NEEDS CLARIFICATION]
 - **Q-3**: Which app shows the approval: a Sigil approver app, FairWins (issue #58's decision), or both
@@ -299,5 +300,5 @@ New risks this mode introduces and does not fully remove:
 | FR-017, FR-018 | Not implemented |
 | FR-019, FR-020, FR-021 | Not implemented (Variant B) |
 
-Nothing above is implemented. This spec is a Draft waiting on Q-1 and Q-2, and each row moves to a
-named test as its requirement is built.
+Nothing above is implemented. This spec is a Draft waiting on the constitution 2.0.0 amendment and
+Q-2, and each row moves to a named test as its requirement is built.

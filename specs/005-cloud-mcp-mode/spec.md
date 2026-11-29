@@ -10,8 +10,8 @@
 a mcp, we will need to expand it to do cloud mcp and mobile + cloud".
 
 **Constitution**: Conflicts with Principles I, II, III and IV and `SECURITY.md` standing invariants
-1 and 3 as written. Nothing in this spec ships until the amendment in § Constitutional impact is
-ratified or rejected. See Q-1.
+1 and 3 as written. The owner decided on 2026-11-29 to amend the constitution (Q-1). Nothing in this
+spec ships until that amendment is written and ratified as version 2.0.0.
 
 **Companion**: [`006-mobile-cloud-mode`](../006-mobile-cloud-mode/), which reuses the cold-side
 service defined here.
@@ -266,8 +266,10 @@ remote MCP endpoint behind OAuth), both non-default and both behind an acknowled
 ## Open questions for the owner
 
 - **Q-1**: Amend the constitution as above, amend it differently, or keep Sigil floppy-only and build
-  cloud mode in a separate repository against Sigil's crates? The third option keeps Sigil's claim
-  literally true at the cost of a second codebase. [NEEDS CLARIFICATION]
+  cloud mode in a separate repository against Sigil's crates? **Decided (owner, 2026-11-29): amend.**
+  The modes are built in Sigil, and the text above is the starting draft for constitution 2.0.0.
+  Sigil ranks below fukuii and FairWins, and is farther from production, so the amendment and the
+  build are scheduled behind them.
 - **Q-2**: Where does `sigil-mcp-remote` live: in Sigil as an out-of-TCB crate, or in FairWins, which
   issue #58 named as the home for remote UX? [NEEDS CLARIFICATION]
 - **Q-3**: Is Chippr meant to operate Wardens as a hosted service, or is cloud mode only
@@ -316,5 +318,5 @@ remote MCP endpoint behind OAuth), both non-default and both behind an acknowled
 | FR-015, FR-016, FR-017, FR-018 | Not implemented |
 | FR-019, FR-020, FR-021, FR-022 | Not implemented |
 
-Nothing above is implemented. This spec is a Draft waiting on Q-1, and each row moves to a named test
-as its requirement is built.
+Nothing above is implemented. This spec is a Draft waiting on the constitution 2.0.0 amendment and
+Q-2 to Q-8, and each row moves to a named test as its requirement is built.
