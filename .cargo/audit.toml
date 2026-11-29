@@ -7,7 +7,9 @@
 #
 # Every advisory ignored below is listed deliberately, with the reason and the
 # optional feature that pulls it in. An advisory reachable from a default build
-# is never ignored; it is fixed or it fails the build.
+# is never ignored; it is fixed or it fails the build. The one exception is
+# RUSTSEC-2026-0387 at the end of the list: no fix exists upstream, the owner
+# accepted it on 2026-11-29, and it carries its removal condition.
 
 [advisories]
 ignore = [
@@ -39,6 +41,24 @@ ignore = [
     "RUSTSEC-2026-0346",
     "RUSTSEC-2026-0349",
     "RUSTSEC-2026-0382",
+
+    # crypto-bigint 0.5.5 — timing variability in operations meant to be
+    # constant-time (subtraction, zero counting, division, Montgomery mul).
+    #
+    # THIS ONE IS ON THE SIGNING PATH and is the single exception to the rule
+    # above that default-build advisories are never ignored. k256 0.13's
+    # `Scalar` is a `crypto_bigint::U256` (`sub_mod` among others), so every
+    # secp256k1 operation — ECDSA presignatures and FROST taproot — uses it.
+    #
+    # No fix is reachable: there is no patched 0.5.x, the fix is crypto-bigint
+    # >=0.7.6 (k256 0.14), and frost-secp256k1-tr 3.0.0, the latest release,
+    # still depends on k256 0.13. Keeping the gate red would block every PR
+    # without reducing the exposure.
+    #
+    # Added 2026-11-29 on the owner's decision (tracker-sigil B-003). Remove it
+    # with the k256 0.14 migration (tracker-sigil B-004) as soon as
+    # frost-secp256k1-tr releases on k256 0.14. Re-check on every release.
+    "RUSTSEC-2026-0387",
 ]
 
 # Advisories with no patched release yet are informational; unmaintained and
