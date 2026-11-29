@@ -133,6 +133,17 @@ area currently is, not size.
 | 21 | **crates.io publishing** — blocked, see below | all published crates | `VERSIONING.md` | n/a | ⬜ |
 | — | TCB quarantine | several | — | 40 | ✅ [`001-tcb-quarantine`](001-tcb-quarantine/) |
 
+### P5 — new consent modes (draft, blocked on a constitutional decision)
+
+Both modes conflict with the constitution as written. Each spec states, property by property, which
+of the floppy's guarantees it keeps, replaces or loses, and proposes the amendment. Nothing here is
+built until the owner rules on it.
+
+| # | Feature | Crate | Source doc | Tests | Spec |
+| :-: | --- | --- | --- | ---: | :-: |
+| 22 | **Cloud MCP mode** — a Warden holds sealed cold shares in an attested workload; remote MCP endpoint; lease plus policy as the consent factor | new: `sigil-warden` (TCB), `sigil-mcp-remote` (out of TCB) | — | 0 | ✅ draft [`005-cloud-mcp-mode`](005-cloud-mcp-mode/) |
+| 23 | **Mobile plus cloud mode** — per-transaction approval on a phone, bound to the decoded transaction, enforced by the Warden | depends on 22 | — | 0 | ✅ draft [`006-mobile-cloud-mode`](006-mobile-cloud-mode/) |
+
 ### 21 — crates.io publishing is on hold
 
 `release.yml` carried a `publish` job that could not have succeeded:
